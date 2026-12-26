@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foreshock server early warning</title>
+<meta name="description" content="Servers tremble before they fail. An anomaly detector you can scroll through, break, and run live on your own device.">
+<meta property="og:title" content="Foreshock">
+<meta property="og:description" content="Servers tremble before they fail. Feel it first.">
+<meta property="og:url" content="https://jay2707.github.io/foreshock/">
+<meta property="og:image" content="https://jay2707.github.io/foreshock/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#11110f">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Host+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header>
+  <a href="#top">Foreshock</a>
+  <nav aria-label="Main"><a href="#live">Live test</a><a href="#proof">Proof</a><a href="#file-section">Your data</a><a href="#method">Method</a></nav>
+</header>
+
+<main id="top">
+<p id="trouble" role="alert" hidden>The film did not load. Reload the page, or if you opened the file directly, serve the folder with: python -m http.server</p>
+
+<section class="film" aria-label="The last three hours of a server">
+  <div class="beat hero">
+    <h1><span class="name">foreshock</span>Servers tremble before they fail.</h1>
+    <div><p>This is the last three hours of one, drawn from its real readings. Choose what kills it, then scroll to rewind.</p>
+    <div id="faults" role="group" aria-label="What kills the server"></div></div>
+  </div>
+  <div class="beat"><h2>Two hours earlier, all is calm.</h2><p>Each ridge is one of 38 readings from a production server. The higher and hotter it gets, the more it surprises the model.</p></div>
+  <div class="beat"><h2>Then <span data-f="fault">a memory leak</span> begins.</h2><p>Nothing crosses a limit. Anyone watching the charts would see an ordinary evening.</p></div>
+  <div class="beat felt">
+    <div class="broken"><h2><strong><span data-f="early">91</span> minutes</strong> before failure, Foreshock feels it.</h2><p>First suspect: <span data-f="suspect">Memory used by programs</span>. <span data-f="check"></span></p><button type="button" class="act" id="fix">Fix it now</button></div>
+    <div class="mended"><h2><strong><span data-f="early">91</span> minutes</strong> to spare.</h2><p>You fixed it. Keep scrolling and watch what doesn't happen.</p></div>
+  </div>
+  <div class="beat">
+    <div class="broken"><h2>Everyone else hears it later.</h2><p data-f="others"></p></div>
+    <div class="mended"><h2>The shaking dies away.</h2><p>These are the same hours, scored again by the same models without the fault.</p></div>
+  </div>
+  <div class="beat">
+    <div class="broken"><h2>The server goes down.</h2><p>Shops stop selling. Apps stop opening. The warning was there the whole time.</p><button type="button" class="act" id="back">Go back and fix it</button></div>
+    <div class="mended"><h2>Nothing happened. That's the point.</h2><p>No outage, no angry customers, no phone ringing at night.</p><button type="button" id="again">Break it again</button></div>
+  </div>
+  <p id="clock" aria-hidden="true">−3:00</p>
+  <p class="truth">Real readings, simulated fault</p>
+</section>
+
+<section id="live">
+  <div>
+    <h2 id="live-title" role="status">Now it listens to you.</h2>
+    <p id="live-body">Your device has its own pulse: frame times, timer delays, processor speed. Give it 20 seconds to learn your normal, then try to break it. Nothing leaves your browser.</p>
+    <button type="button" class="act" id="live-go">Start listening</button>
+    <ul id="race" hidden></ul>
+  </div>
+  <ul id="readings" aria-label="Live readings from this device"></ul>
+</section>
+
+<section id="proof" class="solid">
+  <h2>117 real incidents. Two ways to listen.</h2>
+  <p class="lead">Each line is an incident engineers logged on 20 servers I kept aside for testing, over <span data-n="days">357</span> days of server time. Lit means caught.</p>
+  <div class="trace" id="ours"><h3>Foreshock</h3><b>75%</b><small></small><div aria-hidden="true"></div></div>
+  <div class="trace" id="rules"><h3>Alert rules, tuned for each metric</h3><b>43%</b><small></small><div aria-hidden="true"></div></div>
+  <div class="dial"><label for="budget">False alarms you can live with</label><output id="budget-note" for="budget"></output><input type="range" id="budget" min="0" max="8" value="6"></div>
+  <p class="fine">Both always get the same number of false alarms, and the rules were tuned with hindsight. At 1.4 a day the gap is <span data-n="gap">15 to 47</span> points at 95% confidence. In <span data-n="top1">79%</span> of incidents, the first metric Foreshock blamed was one the engineers blamed too. Guessing gets <span data-n="chance">25%</span>.</p>
+</section>
+
+<section id="file-section" class="solid">
+  <h2>Try it on your own data.</h2>
+  <p class="lead">Server metrics, sales, a fitness watch. Drop in a CSV and both models train on it right here. The file never leaves your computer.</p>
+  <div class="studio" id="studio" data-state="empty">
+    <div class="tools">
+      <div class="drop" id="drop"><b>Drop a CSV</b><small>200 rows or more, one row per moment</small>
+        <label class="act" for="file">Choose a file</label><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv"><button type="button" id="sample">Use the example</button></div>
+      <details><summary>Paste a table</summary><textarea id="paste" rows="5" aria-label="Table to analyse" placeholder="time,cpu,memory&#10;09:00,41,60"></textarea><button type="button" id="paste-go">Analyse it</button></details>
+      <div><label for="share">Learn from</label><output id="share-note">First 50% of the file</output><input type="range" id="share" min="30" max="80" step="5" value="50"></div>
+      <div><label for="limit">Alert line</label><output>Lower finds more</output><input type="range" id="limit" min="0.8" max="6" step="0.1" value="1.5"></div>
+    </div>
+    <div class="out">
+      <p class="error" id="studio-error" role="alert"></p>
+      <div class="training"><p id="train-note" role="status">Reading the file</p><div class="meter"><i id="train-bar"></i></div><canvas id="loss" aria-hidden="true"></canvas></div>
+      <div class="scan"><p><strong id="file-name"></strong> <span id="file-note"></span></p><canvas id="scan" role="img" aria-label="Anomaly score over time, with the columns behind it"></canvas></div>
+      <div class="findings"><div class="row"><div><h3 id="found-title" role="status"></h3><p id="found-note"></p></div><button type="button" id="copy-found">Copy findings</button></div><ul id="found"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="solid">
+  <h2>How it feels a tremor.</h2>
+  <ol class="steps">
+    <li><h3>An Isolation Forest</h3><p>Cuts the data at random until each moment stands alone. Strange moments come loose quickly.</p><b data-n="forest">25%</b></li>
+    <li><h3>An autoencoder</h3><p>Squeezes 76 numbers into 12 and rebuilds them. What it rebuilds badly is what looks wrong, which also names the suspect.</p><b data-n="autoencoder">45%</b></li>
+    <li><h3>Both, minus the recent past</h3><p>Each metric is compared with its own last two hours and day, so slow drift is forgiven.</p><b data-n="drift">56%</b></li>
+    <li><h3>Judged against the last three days</h3><p>The line moves with each server's own week. This is Foreshock.</p><b data-n="all">75%</b></li>
+  </ol>
+  <p class="fine">Share of the 117 incidents each version catches, all at about the same false alarm rate.</p>
+  <h2>Where it falls short.</h2>
+  <div class="limits">
+    <details><summary>Simple faults still suit simple rules</summary><p>Across <span data-n="runs">1,600</span> simulated faults it missed <span data-n="missed">22%</span>, and tuned rules missed <span data-n="ruleMissed">13%</span>. A real team should run both.</p></details>
+    <details><summary>The gain is hearing more, not hearing sooner</summary><p>On simulated faults it warned a median <span data-n="warning">34</span> minutes before failure: <span data-n="overTemplate">29</span> minutes ahead of standard 90% alerts, but only <span data-n="overRule">5</span> ahead of tuned rules. On real incidents both caught, its median head start was <span data-n="lead">4</span> minutes.</p></details>
+    <details><summary>Very slow failures can pass for normal</summary><p>If a server gets worse over many days, the moving baseline can learn the illness as health.</p></details>
+    <details><summary>It has only met one company's servers</summary><p>28 machines, five weeks each, and it was replayed from recordings. It has not run beside a live production system.</p></details>
+  </div>
+</section>
+
+<footer class="solid">
+  <div><h2>Run it yourself.</h2><p>The benchmark takes about two minutes on four CPU cores.</p></div>
+  <div class="code"><button type="button" id="copy">Copy</button><pre><code id="commands">pip install -e ".[dev]"
+python -m foreshock download
+python -m foreshock benchmark
+python -m foreshock export
+python -m http.server -d web</code></pre></div>
+  <p class="fine"><a href="https://github.com/Jay2707/foreshock">Source code on GitHub</a>. Data: <a href="https://github.com/NetManAIOps/OmniAnomaly">Server Machine Dataset</a>, Su et al., KDD 2019, MIT licence. Metric names: <a href="https://doi.org/10.3390/s23187803">Sensors 23(18), 2023</a>.</p>
+  <p class="end" aria-hidden="true">foreshock</p>
+</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

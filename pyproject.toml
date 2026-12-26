@@ -1,0 +1,16 @@
+[project]
+name = "foreshock"
+version = "1.0.0"
+description = "Early-warning anomaly detection for servers: Isolation Forest + autoencoder, benchmarked on real incidents"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "scikit-learn", "torch"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["foreshock"]
