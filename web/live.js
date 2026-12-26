@@ -31,11 +31,11 @@ export async function learn(rows) {
   };
   const heard = calm.map(measure), scale = [0, 1].map((k) => {
     const s = heard.map((h) => h[k]).sort((a, b) => a - b), mid = quantile(s, 0.5);
-    return [mid, Math.max(s.at(-1) - mid, k ? 0.3 : 0.05)];
+    return [mid, Math.max(quantile(s, 0.95) - mid, k ? 0.3 : 0.05)];
   });
   const judge = (r) => {
     const h = measure(r), [a, b] = scale.map(([mid, reach], k) => (h[k] - mid) / reach);
-    return { score: (a + b) / 2 / 1.5, blame: h[2] }; // half as far again as the oddest calm moment
+    return { score: (a + b) / 2 / 1.5, blame: h[2] }; // half as far again as calm usually strays. Not the single oddest moment: one hiccup would leave it deaf
   };
   return (row) => judge(extract(row));
 }

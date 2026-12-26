@@ -9,7 +9,7 @@ An Isolation Forest and a PyTorch autoencoder learn how each server normally beh
 ## What you can do on the page
 
 - **Scroll through a failure.** Each ridge is one of 38 readings from a real server, and its height is how much that reading surprises the model. The background is recorded data and the fault is simulated. Choose the fault, fix it when the warning comes, and watch the same hours again without the outage.
-- **Break your own device.** The page measures your browser five times a second (frame times, timer delays, processor speed), trains both models on 20 seconds of calm, then overloads your processor until it stutters. In one run at 60 frames a second it spoke after 1.0 s, a standard 50 ms alert after 11.8 s, and the slowdown was noticeable at 22.5 s. In a run with no load it stayed silent.
+- **Break your own device.** The page measures your browser five times a second (frame times, timer delays, processor speed), trains both models on 20 seconds of calm, then overloads your processor until it stutters. In a test run at 60 frames a second it spoke after 1.2 s, a standard 50 ms alert after 12.2 s, and the slowdown was noticeable at 22.4 s. On a choppier renderer it took about 6 s in three runs. In two runs with no load it stayed silent.
 - **Move the false-alarm slider** and see which system catches more of the 117 incidents.
 - **Drop in a CSV.** Both models train on it in the browser and mark what looks wrong. Nothing is uploaded.
 

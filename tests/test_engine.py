@@ -83,7 +83,7 @@ let seed = 7;
 Math.random = () => ((seed = (seed * 16807) %% 2147483647) / 2147483647);
 const noise = () => Math.random() + Math.random() - 1;
 const frame = (load) => [17 + 1.5 * noise() + load, 1 + 0.5 * Math.random() + load / 6, 3 + 0.4 * noise() + load, 2 + noise() + load / 2, 0.4 + 0.05 * noise(), 1 + 0.3 * noise() + load];
-const judge = await learn(Array.from({ length: 100 }, () => frame(0)));
+const judge = await learn(Array.from({ length: 100 }, (_, i) => frame(i === 40 ? 120 : 0))); // one hiccup while learning
 const first = (rows) => { let run = 0; return rows.findIndex((r) => (run = judge(r).score > 1 ? run + 1 : 0) >= HOLD); };
 console.log(JSON.stringify([first(Array.from({ length: 300 }, () => frame(0))), first(Array.from({ length: 100 }, (_, i) => frame(i)))]));
 """ % (WEB / "live.js").as_uri())
